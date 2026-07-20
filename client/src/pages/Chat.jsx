@@ -23,15 +23,18 @@ const Chat = () => {
     setCurrentChat((prev) => [...prev, userMessage]);
 
     try {
-      const response = await fetch("http://localhost:5000/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: text,
-        }),
-      });
+      const response = await fetch(
+  `${import.meta.env.VITE_API_URL}/chat`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: text,
+    }),
+  }
+);
 
       if (!response.ok) {
         throw new Error("Server Error");
